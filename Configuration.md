@@ -70,8 +70,9 @@ serve:
 | `state_dir` | Yes | Directory for state tracking and repo checkout. Must be an absolute path. |
 
 Key paths derived from `state_dir`:
-- **Repo checkout**: `<state_dir>/repo/`
-- **State file**: `<state_dir>/state.json`
+
+*   **Repo checkout**: `<state_dir>/repo/`
+*   **State file**: `<state_dir>/state.json`
 
 ### `sync`
 
@@ -82,9 +83,9 @@ Key paths derived from `state_dir`:
 
 #### Restart Policies
 
-- **`none`**: Only reload systemd daemon (`systemctl --user daemon-reload`), don't restart any units.
-- **`changed`**: Reload daemon and restart only units whose quadlet files changed (recommended).
-- **`all-managed`**: Reload daemon and restart all units managed by quadsyncd (more disruptive).
+*   **`none`**: Only reload systemd daemon (`systemctl --user daemon-reload`), don't restart any units.
+*   **`changed`**: Reload daemon and restart only units whose quadlet files changed (recommended).
+*   **`all-managed`**: Reload daemon and restart all units managed by quadsyncd (more disruptive).
 
 ### `auth`
 
@@ -129,9 +130,9 @@ Sync-specific flags:
 
 Configuration is validated on load. The following rules are enforced:
 
-- `repo.url` and `repo.ref` are required
-- `paths.quadlet_dir` and `paths.state_dir` are required and must be absolute paths
-- `sync.restart` must be one of `none`, `changed`, or `all-managed`
-- Only one auth method (`ssh_key_file` or `https_token_file`) may be set
-- Auth method must match URL scheme (SSH key with SSH URL, HTTPS token with HTTPS URL)
-- When `serve.enabled` is `true`, `listen_addr` and `github_webhook_secret_file` are required
+*   `repo.url` and `repo.ref` are required
+*   `paths.quadlet_dir` and `paths.state_dir` are required and must be absolute paths
+*   `sync.restart` must be one of `none`, `changed`, or `all-managed`
+*   Only one auth method (`ssh_key_file` or `https_token_file`) may be set
+*   Auth method must match URL scheme (SSH key with SSH URL, HTTPS token with HTTPS URL)
+*   When `serve.enabled` is `true`, `listen_addr` and `github_webhook_secret_file` are required

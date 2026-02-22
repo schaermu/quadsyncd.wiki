@@ -2,10 +2,10 @@
 
 ## Prerequisites
 
-- Podman configured for rootless operation
-- Systemd user session
-- Git installed
-- SSH key or GitHub token for repository access
+*   Podman configured for rootless operation
+*   Systemd user session
+*   Git installed
+*   SSH key or GitHub token for repository access
 
 ## Download and Install Binary
 
@@ -63,7 +63,7 @@ auth:
   ssh_key_file: "${HOME}/.ssh/quadsyncd_deploy_key"
 ```
 
-See the [[Configuration]] page for a complete reference of all options.
+See the \[\[Configuration]] page for a complete reference of all options.
 
 ## Set Up Authentication
 
@@ -112,5 +112,5 @@ quadsyncd sync
 
 ## Next Steps
 
-- Set up automatic syncing via systemd timer — see [[Deployment Guide]]
-- Configure webhook-based syncing for real-time updates — see [[Webhook Setup]]
+*   Set up automatic syncing via systemd timer — see \[\[Deployment Guide]]
+*   Configure webhook-based syncing for real-time updates — see \[\[Webhook Setup]]

@@ -4,11 +4,11 @@ This guide covers deploying quadsyncd to sync Podman Quadlets on a rootless Podm
 
 ## Prerequisites
 
-- Podman installed and configured for rootless operation
-- Systemd user session accessible
-- Git installed
-- SSH key or GitHub token for repository access
-- quadsyncd installed — see [[Installation]]
+*   Podman installed and configured for rootless operation
+*   Systemd user session accessible
+*   Git installed
+*   SSH key or GitHub token for repository access
+*   quadsyncd installed — see \[\[Installation]]
 
 ## Timer-Based Sync (systemd)
 
@@ -90,5 +90,5 @@ rm -rf ~/.local/state/quadsyncd
 
 ## Next Steps
 
-- Configure webhook mode for real-time syncing — see [[Webhook Setup]]
-- Check the [[Troubleshooting]] page if you encounter issues
+*   Configure webhook mode for real-time syncing — see \[\[Webhook Setup]]
+*   Check the \[\[Troubleshooting]] page if you encounter issues

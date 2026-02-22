@@ -4,13 +4,11 @@ This guide describes how to configure webhook mode (`quadsyncd serve`) for real-
 
 ## Architecture
 
-```
-GitHub Webhook → Reverse Proxy/Tunnel → quadsyncd serve (127.0.0.1:8787)
-                                              ↓
-                                         Sync Engine
-                                              ↓
-                                    ~/.config/containers/systemd/
-```
+    GitHub Webhook → Reverse Proxy/Tunnel → quadsyncd serve (127.0.0.1:8787)
+                                                  ↓
+                                             Sync Engine
+                                                  ↓
+                                        ~/.config/containers/systemd/
 
 ## Configuration
 
@@ -38,11 +36,9 @@ chmod 600 ~/.config/quadsyncd/webhook_secret
 
 Install Caddy and create `/etc/caddy/Caddyfile`:
 
-```
-webhooks.yourdomain.com {
-    reverse_proxy 127.0.0.1:8787
-}
-```
+    webhooks.yourdomain.com {
+        reverse_proxy 127.0.0.1:8787
+    }
 
 Restart Caddy:
 
@@ -117,12 +113,12 @@ systemctl --user status quadsyncd-webhook.service
 
 ## Configure GitHub Webhook
 
-1. Go to your repository Settings → Webhooks → Add webhook
-2. Payload URL: `https://webhooks.yourdomain.com`
-3. Content type: `application/json`
-4. Secret: (paste content of `~/.config/quadsyncd/webhook_secret`)
-5. Events: Select "Just the push event"
-6. Active: checked
+1.  Go to your repository Settings → Webhooks → Add webhook
+2.  Payload URL: `https://webhooks.yourdomain.com`
+3.  Content type: `application/json`
+4.  Secret: (paste content of `~/.config/quadsyncd/webhook_secret`)
+5.  Events: Select "Just the push event"
+6.  Active: checked
 
 ## Testing
 
@@ -134,11 +130,11 @@ journalctl --user -u quadsyncd-webhook.service -f
 
 ## Security Considerations
 
-- Always bind `quadsyncd serve` to `127.0.0.1` (localhost)
-- Use HTTPS on the reverse proxy/tunnel
-- Configure webhook secret verification
-- Use `allowed_refs` to restrict which branches trigger syncs
-- Consider firewall rules to restrict proxy access
+*   Always bind `quadsyncd serve` to `127.0.0.1` (localhost)
+*   Use HTTPS on the reverse proxy/tunnel
+*   Configure webhook secret verification
+*   Use `allowed_refs` to restrict which branches trigger syncs
+*   Consider firewall rules to restrict proxy access
 
 ## Troubleshooting
 
